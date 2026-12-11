@@ -40,6 +40,16 @@ local.properties
 .idea/caches
 *.iml
 
+# Claude settings (personal permissions — not for VCS)
+.claude
+.claude/settings.local.json
+
+# Snapshot applied cache — derived, not committed
+.claude/context/snapshot/*/applied/
+
+# Ephemeral session checkpoint
+.claude/session/checkpoint.md
+
 # OS-specific files
 .DS_Store
 .DS_Store?
@@ -50,3 +60,4 @@ ehthumbs.db
 Thumbs.db
 .idea/caches/build_file_checksums.ser
 /property(org.gradle.api.file.Directory, fixed(class org.gradle.api.internal.file.DefaultFilePropertyFactory$FixedDirectory, /
+/CLAUDE.md

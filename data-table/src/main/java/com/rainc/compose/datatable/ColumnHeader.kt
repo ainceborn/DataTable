@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.rainc.compose.datatable.model.CellStyle
 import com.rainc.compose.datatable.model.Header
@@ -26,6 +27,7 @@ fun ColumnHeader(
     header: Header,
     cellStyle: CellStyle,
     sortIconProvider: (ColumnAction.Sort.SortMode) -> UIIcon,
+    sortIconSize: Dp = 24.dp,
     onHeaderActionTriggered: ((Header, ColumnAction) -> Unit)? = null, ){
     Row(modifier = modifier) {
         Spacer(Modifier.width(8.dp))
@@ -58,14 +60,16 @@ fun ColumnHeader(
                                 Icon(
                                     painter = painterResource(icon.icon),
                                     contentDescription = "Sort Action Icon",
-                                    tint = cellStyle.textStyle.color
+                                    tint = cellStyle.textStyle.color,
+                                    modifier = Modifier.size(sortIconSize),
                                 )
                             }
                             is UIIcon.ComposeVectorIcon -> {
                                 Icon(
                                     imageVector = icon.icon(),
                                     contentDescription = "Sort Action Icon",
-                                    tint = cellStyle.textStyle.color
+                                    tint = cellStyle.textStyle.color,
+                                    modifier = Modifier.size(sortIconSize),
                                 )
                             }
 
@@ -75,7 +79,8 @@ fun ColumnHeader(
                                     Icon(
                                         bitmap = it,
                                         contentDescription = icon.iconInfo.contentDescription ?: "Sort Action Icon",
-                                        tint = cellStyle.textStyle.color
+                                        tint = cellStyle.textStyle.color,
+                                        modifier = Modifier.size(sortIconSize),
                                     )
                                 }
                             }

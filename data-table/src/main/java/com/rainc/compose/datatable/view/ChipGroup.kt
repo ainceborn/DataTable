@@ -4,6 +4,7 @@ package com.rainc.compose.datatable.view
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -71,12 +72,17 @@ private fun <T: Serializable> DefaultChipView(
     val outline = MaterialTheme.colorScheme.outline
 
     FilterChip(
-        label = { Text(text = chipModel.label, style = textStyle) },
+        label = {
+            val labelColor = if (chipModel.isSelected) chipStyle?.selectedLabelColor else chipStyle?.labelColor
+            val resolvedStyle = if (labelColor != null) textStyle.copy(color = labelColor) else textStyle
+            Text(text = chipModel.label, style = resolvedStyle)
+        },
         leadingIcon = if (chipModel.isSelected) {
             {
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
+                    modifier = Modifier.size(14.dp),
                     tint = chipStyle?.checkmarkColor ?: primary,
                 )
             }

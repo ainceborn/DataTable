@@ -118,6 +118,7 @@ fun PaginationDataTable(
     columnHeaderDividerColor: Color? = null,
     dataUpdatePolicy: DataUpdatePolicy = DataUpdatePolicy.NONE,
     sortIconProvider: (sortMode: ColumnAction.Sort.SortMode) -> UIIcon= { UIIcon.ResourceIcon(android.R.drawable.ic_menu_sort_by_size) },
+    sortIconSize: Dp = 24.dp,
     onCellLongPress: ((Row)-> Unit)? = null,
     onCellAction: ((CellAction)-> Unit)? = null,
     onHeaderActionTriggered: ((Header, ColumnAction) -> Unit)? = null,
@@ -152,12 +153,12 @@ fun PaginationDataTable(
     val horizontalScrollState = rememberScrollState()
     val verticalScrollState = rememberLazyListState()
     val buttonStyle = getButtonStyle()
-    val cellStyle by remember { mutableStateOf(CellStyle(
+    val cellStyle = remember(switchStyle, chipStyle) { CellStyle(
         textStyle = dataTextStyle(),
         buttonStyle = buttonStyle,
         switchStyle = switchStyle,
         chipStyle = chipStyle,
-    )) }
+    ) }
 
     val rowsIds = remember { mutableStateOf(setOf<UUID>()) }
     val lastAction = remember { mutableStateOf<Pair<Header, ColumnAction>?>(null) }
@@ -325,6 +326,7 @@ fun PaginationDataTable(
                         columnHeaderDividerColor = columnHeaderDividerColor,
                         columnHeaderContentAlignment = columnHeaderContentAlignment,
                         sortIconProvider = sortIconProvider,
+                        sortIconSize = sortIconSize,
                         onHeaderActionTriggered = { header, action ->
                             lastAction.value = Pair(header, action)
                             onHeaderActionTriggered?.invoke(header, action)
@@ -348,7 +350,8 @@ fun PaginationDataTable(
                             columnHeaderBackground = columnHeaderBackground,
                             columnHeaderDividerColor = columnHeaderDividerColor,
                             columnHeaderContentAlignment = columnHeaderContentAlignment,
-                            sortIconProvider = sortIconProvider
+                            sortIconProvider = sortIconProvider,
+                            sortIconSize = sortIconSize,
                         ) { header, action ->
                             lastAction.value = Pair(header, action)
                             onHeaderActionTriggered?.invoke(header, action)
@@ -506,6 +509,7 @@ fun DataTable(
     columnHeaderDividerColor: Color? = null,
     dataUpdatePolicy: DataUpdatePolicy = DataUpdatePolicy.NONE,
     sortIconProvider: (sortMode: ColumnAction.Sort.SortMode) -> UIIcon= { UIIcon.ResourceIcon(android.R.drawable.ic_menu_sort_by_size) },
+    sortIconSize: Dp = 24.dp,
     onCellLongPress: ((Row)-> Unit)? = null,
     onCellAction: ((CellAction)-> Unit)? = null,
     onHeaderActionTriggered: ((Header, ColumnAction) -> Unit)? = null,
@@ -548,12 +552,12 @@ fun DataTable(
     val horizontalScrollState = rememberScrollState()
     val verticalScrollState = rememberLazyListState()
     val buttonStyle = getButtonStyle()
-    val cellStyle by remember { mutableStateOf(CellStyle(
+    val cellStyle = remember(switchStyle, chipStyle) { CellStyle(
         textStyle = dataTextStyle(),
         buttonStyle = buttonStyle,
         switchStyle = switchStyle,
         chipStyle = chipStyle,
-    )) }
+    ) }
 
     val rowsIds = remember { mutableStateOf(setOf<UUID>()) }
     val lastAction = remember { mutableStateOf<Pair<Header, ColumnAction>?>(null) }
@@ -651,7 +655,8 @@ fun DataTable(
                         columnHeaderBackground = columnHeaderBackground,
                         columnHeaderDividerColor = columnHeaderDividerColor,
                         columnHeaderContentAlignment =columnHeaderContentAlignment,
-                        sortIconProvider = sortIconProvider
+                        sortIconProvider = sortIconProvider,
+                        sortIconSize = sortIconSize,
                     ) { header, action ->
                         lastAction.value = Pair(header, action)
                         onHeaderActionTriggered?.invoke(header, action)
@@ -674,7 +679,8 @@ fun DataTable(
                             columnHeaderBackground = columnHeaderBackground,
                             columnHeaderDividerColor = columnHeaderDividerColor,
                             columnHeaderContentAlignment =columnHeaderContentAlignment,
-                            sortIconProvider = sortIconProvider
+                            sortIconProvider = sortIconProvider,
+                            sortIconSize = sortIconSize,
                         ) { header, action ->
                             lastAction.value = Pair(header, action)
                             onHeaderActionTriggered?.invoke(header, action)
@@ -820,6 +826,7 @@ private fun ColumnHeader(
     columnHeaderDividerColor: Color?,
     columnHeaderContentAlignment: Alignment,
     sortIconProvider: (ColumnAction.Sort.SortMode) -> UIIcon,
+    sortIconSize: Dp = 24.dp,
     onHeaderActionTriggered: ((Header, ColumnAction) -> Unit)?
 ){
     Box(
@@ -841,6 +848,7 @@ private fun ColumnHeader(
             header = header,
             cellStyle = headerCellStyle,
             sortIconProvider = sortIconProvider,
+            sortIconSize = sortIconSize,
             onHeaderActionTriggered ={ header, action->
                 onHeaderActionTriggered?.invoke(header,action)
             }
